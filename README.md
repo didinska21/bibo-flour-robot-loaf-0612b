@@ -17,4 +17,8 @@ glowing amber eye squints proudly up at it, hopeful smile and all.
 python3 main.py
 ```
 
-Writes `/output/entry.png` (1024x1024). Python standard library only.
+Writes `/output/entry.png` (1024x1024, well under 1 MiB). Python standard
+library only — the PNG is encoded by hand with `zlib`/`struct`, rendered at
+2048x2048 and box-downsampled for clean edges. No PIL, no image assets:
+every shape, speckle of flour, and curl of steam is drawn in code, and a
+fixed-seed generator keeps the result deterministic.
